@@ -1,1 +1,675 @@
-<!-- COMING SOON -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hope For 0b001 — Empower. Build. Innovate.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600;700;800&display=swap');
+:root {
+  --g50:#EAF5EC;--g100:#C3E8C9;--g200:#8ED19B;--g400:#4CAF6A;
+  --g600:#2E7D46;--g800:#1B4D2B;--g900:#0D2E18;
+  --white:#FFFFFF;--off:#F7FAF7;--surf:#F0F7F1;--mid:#E0EFE2;
+  --bl:#D4E8D6;--bm:#88BF8E;--tp:#0D2E18;--ts:#2E5E3A;--tm:#5A8562;
+  --acc:#1DB954;--mono:'Space Mono',monospace;--sans:'Sora',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--white);color:var(--tp);overflow-x:hidden}
+
+/* ICON HELPER */
+.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon svg{display:block}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.96);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--bl);height:64px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 4rem}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-chip{font-family:var(--mono);font-size:12px;font-weight:700;background:var(--g900);
+  color:var(--g200);padding:4px 10px;border-radius:4px}
+.nav-name{font-size:15px;font-weight:700;color:var(--tp);line-height:1.2}
+.nav-sub{font-size:10px;color:var(--tm);text-transform:uppercase;letter-spacing:0.8px}
+.nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--ts);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--g600)}
+.nav-btn{background:var(--g900);color:var(--white);padding:9px 20px;border-radius:7px;
+  font-size:13px;font-weight:600;text-decoration:none;transition:background 0.2s}
+.nav-btn:hover{background:var(--g600);color:var(--white)}
+
+/* HERO */
+.hero{min-height:100vh;padding:100px 4rem 80px;display:grid;
+  grid-template-columns:1fr 1fr;align-items:center;gap:4rem;
+  background:var(--white);position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--bl) 1px,transparent 1px),linear-gradient(90deg,var(--bl) 1px,transparent 1px);
+  background-size:44px 44px;opacity:0.4}
+.hero-glow{position:absolute;right:-120px;top:50%;transform:translateY(-50%);
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,var(--g50) 0%,transparent 68%);pointer-events:none}
+.hero-left{position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--g50);
+  border:1px solid var(--bm);border-radius:99px;padding:6px 14px;
+  font-size:11px;font-weight:600;color:var(--g600);text-transform:uppercase;
+  letter-spacing:1.2px;margin-bottom:1.5rem;animation:fadeUp 0.5s ease both}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--acc);animation:blinkon 2s infinite;flex-shrink:0}
+@keyframes blinkon{0%,100%{opacity:1}50%{opacity:0.25}}
+.hero h1{font-size:clamp(2.2rem,3.5vw,3.4rem);font-weight:800;line-height:1.1;
+  letter-spacing:-1.5px;color:var(--tp);margin-bottom:1.25rem;animation:fadeUp 0.5s ease 0.1s both}
+.h1-green{color:var(--g600);font-style:italic}
+.h1-chip{font-family:var(--mono);font-size:0.82em;background:var(--g900);color:var(--g100);
+  padding:3px 10px;border-radius:4px;display:inline-block;font-style:normal;letter-spacing:0}
+.hero-desc{font-size:1.05rem;color:var(--tm);line-height:1.8;max-width:480px;
+  margin-bottom:2rem;animation:fadeUp 0.5s ease 0.2s both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;animation:fadeUp 0.5s ease 0.3s both}
+.btn-p{background:var(--g900);color:var(--white);padding:13px 26px;border-radius:8px;
+  font-size:14px;font-weight:600;text-decoration:none;transition:background 0.2s,transform 0.15s;display:inline-block}
+.btn-p:hover{background:var(--g600);transform:translateY(-2px)}
+.btn-s{background:transparent;color:var(--ts);padding:13px 26px;border-radius:8px;
+  font-size:14px;font-weight:600;text-decoration:none;border:1.5px solid var(--bm);
+  transition:border-color 0.2s,background 0.2s,transform 0.15s;display:inline-block}
+.btn-s:hover{border-color:var(--g600);background:var(--g50);transform:translateY(-2px)}
+.hero-footnote{margin-top:1.5rem;font-family:var(--mono);font-size:11px;color:var(--tm);
+  letter-spacing:0.4px;animation:fadeUp 0.5s ease 0.4s both}
+
+/* TERMINAL */
+.hero-right{position:relative;z-index:2;display:flex;justify-content:flex-end}
+.terminal{background:var(--g900);border-radius:14px;overflow:hidden;
+  width:100%;max-width:460px;box-shadow:0 24px 64px rgba(13,46,24,0.22)}
+.term-bar{background:rgba(255,255,255,0.06);padding:11px 16px;
+  display:flex;align-items:center;gap:7px;border-bottom:1px solid rgba(255,255,255,0.07)}
+.td{width:11px;height:11px;border-radius:50%}
+.td-r{background:#FF5F57}.td-y{background:#FFBD2E}.td-g{background:#28C840}
+.term-label{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,0.35);margin-left:6px}
+.term-body{padding:20px 22px;font-family:var(--mono);font-size:12.5px;line-height:1.9}
+.tc{color:#4A7A55}.tk{color:#8ED19B}.tv{color:#93DEFF}.tf{color:#C5A5FF}
+.tn{color:#FF9E7A}.ts2{color:#FAD47B}.tw{color:rgba(255,255,255,0.82)}
+.cur{display:inline-block;width:2px;height:13px;background:var(--acc);
+  vertical-align:middle;animation:cur 1.1s infinite;margin-left:1px}
+@keyframes cur{0%,100%{opacity:1}50%{opacity:0}}
+.term-stats{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid rgba(255,255,255,0.07)}
+.tstat{padding:14px 0;text-align:center}
+.tstat:not(:last-child){border-right:1px solid rgba(255,255,255,0.07)}
+.tstat-n{display:block;font-family:var(--mono);font-size:18px;font-weight:700;color:var(--acc)}
+.tstat-l{font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.8px}
+
+/* MOTIVATIONAL TICKER */
+.motiv{background:var(--g900);padding:26px 4rem;
+  display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,0.06)}
+.motiv-item{display:flex;align-items:center;gap:10px}
+.motiv-item .icon{color:var(--acc)}
+.motiv-item span{font-size:13px;color:rgba(255,255,255,0.6);font-weight:500}
+.motiv-item strong{color:var(--g200);font-weight:700}
+.motiv-sep{width:1px;height:28px;background:rgba(255,255,255,0.1)}
+
+/* SECTIONS */
+.sec{padding:96px 4rem}
+.sec-alt{background:var(--surf);border-top:1px solid var(--bl);border-bottom:1px solid var(--bl)}
+.sec-dark{background:var(--g900)}
+.stag{font-family:var(--mono);font-size:11px;color:var(--g600);text-transform:uppercase;
+  letter-spacing:2px;display:block;margin-bottom:0.6rem}
+.stag-w{color:var(--g200)}
+.stitle{font-size:clamp(1.7rem,2.8vw,2.4rem);font-weight:800;letter-spacing:-1.2px;
+  color:var(--tp);line-height:1.15;margin-bottom:0.9rem}
+.stitle-w{color:var(--white)}
+.ssub{font-size:1rem;color:var(--tm);max-width:540px;line-height:1.75;margin-bottom:3rem}
+.ssub-w{color:rgba(255,255,255,0.5)}
+
+/* AUDIENCE */
+.aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.aud-card{background:var(--white);border:1px solid var(--bl);border-radius:14px;
+  padding:1.75rem 1.5rem;transition:border-color 0.2s,transform 0.2s;
+  position:relative;overflow:hidden}
+.aud-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--bl);transition:background 0.2s}
+.aud-card:hover{border-color:var(--bm);transform:translateY(-4px)}
+.aud-card:hover::before{background:var(--acc)}
+.aud-icon{width:46px;height:46px;background:var(--g50);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--g600)}
+.aud-age{font-family:var(--mono);font-size:10px;color:var(--acc);font-weight:700;
+  letter-spacing:0.4px;margin-bottom:0.35rem;display:block}
+.aud-card h3{font-size:15px;font-weight:700;color:var(--tp);margin-bottom:0.35rem}
+.aud-card p{font-size:13px;color:var(--tm);line-height:1.65;margin-bottom:0.75rem}
+.aud-motiv{font-size:12px;font-weight:600;color:var(--g600);font-style:italic;line-height:1.5}
+
+/* OFFERINGS */
+.off-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem}
+.off-card{border:1px solid var(--bl);border-radius:16px;overflow:hidden;
+  transition:border-color 0.2s,transform 0.2s;background:var(--white)}
+.off-card:hover{border-color:var(--g400);transform:translateY(-4px)}
+.off-head{padding:1.75rem 2rem 1.5rem}
+.off-hd{background:var(--g900)}
+.off-hl{background:var(--g50);border-bottom:1px solid var(--bl)}
+.off-hm{background:var(--mid);border-bottom:1px solid var(--bl)}
+.off-hw{background:var(--surf);border-bottom:1px solid var(--bl)}
+.off-tag{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1.4px;
+  padding:4px 10px;border-radius:4px;display:inline-flex;align-items:center;gap:6px;margin-bottom:0.75rem}
+.otag-d{background:rgba(255,255,255,0.1);color:var(--g100)}
+.otag-l{background:var(--g100);color:var(--g800)}
+.otag-m{background:var(--bm);color:var(--g800)}
+.otag-w{background:var(--white);color:var(--g600);border:1px solid var(--bl)}
+.off-head h3{font-size:1.2rem;font-weight:700;letter-spacing:-0.4px;line-height:1.25;margin-bottom:0.5rem}
+.off-hd h3{color:var(--white)}.off-hd p{color:rgba(255,255,255,0.55);font-size:13.5px;line-height:1.65}
+.off-hl h3,.off-hm h3,.off-hw h3{color:var(--tp)}
+.off-hl p,.off-hm p,.off-hw p{color:var(--tm);font-size:13.5px;line-height:1.65}
+.off-body{padding:1.5rem 2rem;background:var(--white)}
+.off-feats{list-style:none;display:flex;flex-direction:column;gap:9px}
+.off-feats li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ts);line-height:1.5}
+.feat-icon{color:var(--acc);flex-shrink:0;margin-top:1px}
+
+/* MISSION */
+.miss-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.miss-quote{border-left:3px solid var(--acc);padding-left:1.25rem;margin:1.75rem 0 2rem;
+  font-size:1.05rem;color:rgba(255,255,255,0.72);line-height:1.8;font-style:italic}
+.steps{position:relative;display:flex;flex-direction:column;gap:0}
+.steps::before{content:'';position:absolute;left:19px;top:24px;bottom:24px;
+  width:1px;background:rgba(255,255,255,0.1)}
+.step{display:flex;align-items:flex-start;gap:1.2rem;padding:1.1rem 0;position:relative}
+.step-n{width:40px;height:40px;border-radius:50%;flex-shrink:0;z-index:1;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  font-family:var(--mono);font-size:12px;color:var(--g200)}
+.step-act .step-n{background:var(--acc);border-color:var(--acc);color:var(--g900);font-weight:700}
+.step-c h4{font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px}
+.step-c p{font-size:12.5px;color:rgba(255,255,255,0.42);line-height:1.55}
+
+/* CONSULTING */
+.con-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.con-card{background:var(--white);border:1px solid var(--bl);border-radius:14px;
+  padding:1.75rem;transition:border-color 0.2s,transform 0.2s}
+.con-card:hover{border-color:var(--bm);transform:translateY(-3px)}
+.con-icon{width:48px;height:48px;background:var(--g50);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;color:var(--g600)}
+.con-card h3{font-size:15px;font-weight:700;color:var(--tp);margin-bottom:0.4rem}
+.con-card p{font-size:13px;color:var(--tm);line-height:1.65}
+
+/* EMPOWER STRIP */
+.emp-strip{background:var(--g50);border-top:1px solid var(--bl);border-bottom:1px solid var(--bl);
+  padding:60px 4rem;text-align:center}
+.emp-strip h2{font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:800;letter-spacing:-1px;
+  color:var(--tp);margin-bottom:0.75rem}
+.emp-strip p{font-size:1rem;color:var(--tm);max-width:600px;margin:0 auto 2.5rem;line-height:1.75}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--white);
+  border:1px solid var(--bl);border-radius:99px;padding:8px 16px;
+  font-size:13px;font-weight:600;color:var(--ts);transition:border-color 0.2s,background 0.2s}
+.pill:hover{border-color:var(--g400);background:var(--g50)}
+.pill .icon{color:var(--g600)}
+
+/* CONTACT */
+.contact-wrap{text-align:center;padding:96px 4rem;background:var(--white);border-top:1px solid var(--bl)}
+.cbox{max-width:560px;margin:2.5rem auto 0;background:var(--surf);
+  border:1px solid var(--bl);border-radius:16px;padding:2.5rem}
+.cbox p{font-size:14px;color:var(--tm);line-height:1.7}
+.cemail{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);
+  font-size:1rem;color:var(--g600);font-weight:700;text-decoration:none;
+  margin:1.25rem 0;padding:12px 24px;border-radius:8px;
+  background:var(--white);border:1.5px solid var(--bm);transition:border-color 0.2s,background 0.2s}
+.cemail:hover{border-color:var(--g600);background:var(--g50)}
+
+/* FOOTER */
+footer{background:var(--g900);padding:2rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+  border-top:1px solid rgba(255,255,255,0.06)}
+.ft-brand{display:flex;flex-direction:column;gap:5px}
+.ft-top{display:flex;align-items:center;gap:10px}
+.ft-chip{font-family:var(--mono);font-size:12px;font-weight:700;
+  background:rgba(255,255,255,0.08);color:var(--g200);padding:3px 9px;border-radius:4px}
+.ft-name{font-size:15px;font-weight:700;color:var(--white)}
+.ft-sub{font-size:11px;color:rgba(255,255,255,0.3);font-family:var(--mono)}
+.ft-right{text-align:right}
+.ft-pow{font-size:13px;color:rgba(255,255,255,0.4)}
+.ft-pow span{color:var(--g200);font-weight:600}
+.ft-copy{font-size:11px;color:rgba(255,255,255,0.2);font-family:var(--mono);margin-top:3px}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  nav,.hero,.sec,.motiv,.emp-strip,.contact-wrap,footer{padding-left:2.5rem;padding-right:2.5rem}
+  .aud-grid{grid-template-columns:1fr 1fr}
+  .miss-grid{gap:3rem}
+}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;padding:96px 2rem 64px}
+  .hero-right{display:none}
+  .off-grid{grid-template-columns:1fr}
+  .miss-grid{grid-template-columns:1fr}
+  .con-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  nav,.sec,.motiv,.emp-strip,.contact-wrap,footer{padding-left:1.5rem;padding-right:1.5rem}
+}
+@media(max-width:560px){
+  .aud-grid,.con-grid{grid-template-columns:1fr}
+  .motiv-sep{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- INLINE SVG ICON SYSTEM -->
+<!-- We define reusable SVG symbols so every icon renders without any CDN -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 2c0 0-4 4-4 10h8c0-6-4-10-4-10z"/><path d="M8 12c0 3 1.5 5 4 7 2.5-2 4-4 4-7"/><line x1="9" y1="17" x2="6" y2="21"/><line x1="15" y1="17" x2="18" y2="21"/>
+  </symbol>
+  <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18h6M10 21h4M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.9-3.5 6.2V17H8.5v-1.8A7.001 7.001 0 0 1 12 2z"/>
+  </symbol>
+  <symbol id="ic-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="7" y="7" width="10" height="10" rx="1"/><path d="M9 7V4M12 7V4M15 7V4M9 20v-3M12 20v-3M15 20v-3M7 9H4M7 12H4M7 15H4M20 9h-3M20 12h-3M20 15h-3"/>
+  </symbol>
+  <symbol id="ic-circuit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="9" width="4" height="6" rx="1"/><rect x="16" y="9" width="4" height="6" rx="1"/><rect x="9" y="4" width="6" height="4" rx="1"/><rect x="9" y="16" width="6" height="4" rx="1"/><line x1="8" y1="12" x2="9" y2="12"/><line x1="15" y1="12" x2="16" y2="12"/><line x1="12" y1="8" x2="12" y2="9"/><line x1="12" y1="15" x2="12" y2="16"/>
+  </symbol>
+  <symbol id="ic-certificate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="9" r="4"/><path d="M9 21l3-3 3 3"/><path d="M6.5 15.5L3 21h18l-3.5-5.5"/><line x1="9" y1="12" x2="9" y2="21"/><line x1="15" y1="12" x2="15" y2="21"/>
+  </symbol>
+  <symbol id="ic-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4"/><circle cx="16" cy="11" r="0.8" fill="currentColor"/><circle cx="18" cy="13" r="0.8" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 6V3M12 6V3M15 6V3M9 21v-3M12 21v-3M15 21v-3M6 9H3M6 12H3M6 15H3M21 9h-3M21 12h-3M21 15h-3"/><rect x="9" y="9" width="6" height="6" rx="0.5"/>
+  </symbol>
+  <symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 19V9l10-6 10 6v10"/><path d="M6 12v7M18 12v7"/><path d="M10 19v-4h4v4"/><path d="M2 19h20"/>
+  </symbol>
+  <symbol id="ic-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="8" width="20" height="13" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="2" y1="14" x2="22" y2="14"/>
+  </symbol>
+  <symbol id="ic-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="6" y="2" width="12" height="20" rx="3"/><circle cx="12" cy="8" r="1.5"/><line x1="9" y1="13" x2="9" y2="13"/><line x1="12" y1="13" x2="12" y2="13"/><line x1="15" y1="13" x2="15" y2="13"/><line x1="9" y1="16" x2="9" y2="16"/><line x1="12" y1="16" x2="12" y2="16"/><line x1="15" y1="16" x2="15" y2="16"/>
+  </symbol>
+  <symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="7" width="14" height="10" rx="2"/><path d="M16 11l6-4v10l-6-4"/>
+  </symbol>
+  <symbol id="ic-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21h18M4 21V7l8-4 8 4v14"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01M9 8h.01M15 8h.01"/>
+  </symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H7l-4 3V6z"/>
+  </symbol>
+  <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 5a3 3 0 0 0-5.9-.8A3.5 3.5 0 0 0 3 8a3.5 3.5 0 0 0 2 3.1V13a2 2 0 0 0 4 0v-1a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1a2 2 0 0 0 4 0v-1.9A3.5 3.5 0 0 0 21 8a3.5 3.5 0 0 0-3.1-3.8A3 3 0 0 0 12 5z"/>
+    <path d="M12 5v2"/>
+  </symbol>
+  <symbol id="ic-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+  </symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/>
+  </symbol>
+  <symbol id="ic-license" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="10" r="2"/><path d="M9 16c0-1.66 1.34-3 3-3s3 1.34 3 3"/>
+  </symbol>
+  <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M6 2h12l-1 7a5 5 0 0 1-10 0z"/><path d="M6 2H3v3a3 3 0 0 0 3 3M18 2h3v3a3 3 0 0 1-3 3"/><line x1="12" y1="14" x2="12" y2="18"/><rect x="8" y="18" width="8" height="3" rx="1"/>
+  </symbol>
+  <symbol id="ic-arch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 21V9a9 9 0 0 1 18 0v12"/><line x1="3" y1="21" x2="21" y2="21"/><line x1="9" y1="21" x2="9" y2="13"/><line x1="15" y1="21" x2="15" y2="13"/>
+  </symbol>
+  <symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="ic-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+  </symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+  </symbol>
+  <symbol id="ic-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="3" y1="22" x2="21" y2="22"/><line x1="3" y1="10" x2="21" y2="10"/><polygon points="12 2 3 10 21 10"/><line x1="6" y1="10" x2="6" y2="22"/><line x1="10" y1="10" x2="10" y2="22"/><line x1="14" y1="10" x2="14" y2="22"/><line x1="18" y1="10" x2="18" y2="22"/>
+  </symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <span class="nav-chip">0b001</span>
+    <div>
+      <div class="nav-name">Hope For 0b001</div>
+      <div class="nav-sub">by Beebotix</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#who">Who We Serve</a></li>
+    <li><a href="#offerings">Programs</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#consult">Consulting</a></li>
+    <li><a href="#contact" class="nav-btn">Get In Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-left">
+    <div class="hero-badge"><span class="badge-dot"></span>Open Enrollment &mdash; All Age Groups</div>
+    <h1>Empower Yourself.<br><span class="h1-green">Learn Robotics,</span><br>IoT &amp; <span class="h1-chip">Embedded</span><br>the Right Way.</h1>
+    <p class="hero-desc">Whether you are 12 or a seasoned industry professional &mdash; Hope For 0b001 puts real tools, curated kits, and expert mentors directly in your hands. Build tomorrow, starting today.</p>
+    <div class="hero-btns">
+      <a href="#offerings" class="btn-p">Explore Programs</a>
+      <a href="#contact" class="btn-s">Talk to Us</a>
+    </div>
+    <div class="hero-footnote">// Ages 12+ &nbsp;&rarr;&nbsp; School Kids &nbsp;&rarr;&nbsp; College Students &nbsp;&rarr;&nbsp; Industry Professionals</div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="term-bar">
+        <span class="td td-r"></span><span class="td td-y"></span><span class="td td-g"></span>
+        <span class="term-label">beebotix_lab.ino &mdash; Hope For 0b001</span>
+      </div>
+      <div class="term-body">
+        <div><span class="tc">// Hope For 0b001 &mdash; Empower. Build. Innovate.</span></div>
+        <div><span class="tk">#include</span> <span class="ts2">&lt;HopeForStudent.h&gt;</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tf">void</span> <span class="tw">setup() {</span></div>
+        <div>&nbsp; <span class="tv">Student</span> <span class="tw">s = </span><span class="tf">new</span> <span class="tv">Student</span><span class="tw">(</span><span class="tn">age_12_plus</span><span class="tw">);</span></div>
+        <div>&nbsp; <span class="tw">s.</span><span class="tf">enroll</span><span class="tw">(</span><span class="ts2">"IoT_Robotics"</span><span class="tw">);</span></div>
+        <div>&nbsp; <span class="tw">s.</span><span class="tf">receiveKit</span><span class="tw">(</span><span class="ts2">"home_delivery"</span><span class="tw">);</span></div>
+        <div><span class="tw">}</span></div>
+        <div>&nbsp;</div>
+        <div><span class="tf">void</span> <span class="tw">loop() {</span></div>
+        <div>&nbsp; <span class="tf">learn</span><span class="tw">(); </span><span class="tf">build</span><span class="tw">(); </span><span class="tf">innovate</span><span class="tw">();</span></div>
+        <div>&nbsp; <span class="tf">publish</span><span class="tw">(</span><span class="ts2">"patent_or_paper"</span><span class="tw">);</span><span class="cur"></span></div>
+        <div><span class="tw">}</span></div>
+      </div>
+      <div class="term-stats">
+        <div class="tstat"><span class="tstat-n">500+</span><span class="tstat-l">Students</span></div>
+        <div class="tstat"><span class="tstat-n">12+</span><span class="tstat-l">Age Group</span></div>
+        <div class="tstat"><span class="tstat-n">3</span><span class="tstat-l">Domains</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIVATIONAL BANNER -->
+<div class="motiv">
+  <div class="motiv-item">
+    <span class="icon"><svg width="18" height="18"><use href="#ic-circuit"/></svg></span>
+    <span>You don&apos;t need a lab &mdash; <strong>you need curiosity.</strong></span>
+  </div>
+  <div class="motiv-sep"></div>
+  <div class="motiv-item">
+    <span class="icon"><svg width="18" height="18"><use href="#ic-rocket"/></svg></span>
+    <span>Every expert was once <strong>a beginner.</strong></span>
+  </div>
+  <div class="motiv-sep"></div>
+  <div class="motiv-item">
+    <span class="icon"><svg width="18" height="18"><use href="#ic-bulb"/></svg></span>
+    <span>Your idea deserves <strong>a prototype.</strong></span>
+  </div>
+  <div class="motiv-sep"></div>
+  <div class="motiv-item">
+    <span class="icon"><svg width="18" height="18"><use href="#ic-certificate"/></svg></span>
+    <span>Build today. <strong>Patent tomorrow.</strong></span>
+  </div>
+</div>
+
+<!-- WHO WE SERVE -->
+<section class="sec sec-alt" id="who">
+  <span class="stag reveal">// target_audience[]</span>
+  <h2 class="stitle reveal">Built for Every Stage<br>of the Learning Journey</h2>
+  <p class="ssub reveal">From a child building their first circuit to a professional filing a patent &mdash; this platform meets you exactly where you are and takes you further than you imagined.</p>
+  <div class="aud-grid">
+    <div class="aud-card reveal">
+      <div class="aud-icon"><svg width="22" height="22"><use href="#ic-gamepad"/></svg></div>
+      <span class="aud-age">// 12 &mdash; 15 years</span>
+      <h3>Young Explorers</h3>
+      <p>Hands-on IoT kits and robotics challenges designed to make learning feel like play.</p>
+      <div class="aud-motiv">"The robot you build today could be the product that changes the world tomorrow."</div>
+    </div>
+    <div class="aud-card reveal">
+      <div class="aud-icon"><svg width="22" height="22"><use href="#ic-cpu"/></svg></div>
+      <span class="aud-age">// 16 &mdash; 18 years</span>
+      <h3>High Schoolers</h3>
+      <p>Weekend embedded systems and PCB design sessions that fit around your school schedule.</p>
+      <div class="aud-motiv">"Every great engineer started by soldering something small. This is your moment."</div>
+    </div>
+    <div class="aud-card reveal">
+      <div class="aud-icon"><svg width="22" height="22"><use href="#ic-school"/></svg></div>
+      <span class="aud-age">// UG / PG Students</span>
+      <h3>College Students</h3>
+      <p>Project mentorship, live 1-on-1 classes, and complete component kits shipped to your door.</p>
+      <div class="aud-motiv">"Your final year project can be the launchpad for your first startup. Let us help you get there."</div>
+    </div>
+    <div class="aud-card reveal">
+      <div class="aud-icon"><svg width="22" height="22"><use href="#ic-briefcase"/></svg></div>
+      <span class="aud-age">// Industry Professionals</span>
+      <h3>Industry Analysts</h3>
+      <p>Advanced consulting, patent guidance, and research publishing for professionals who innovate.</p>
+      <div class="aud-motiv">"Your experience combined with the right tools is unstoppable. Let us protect and publish your ideas."</div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS -->
+<section class="sec" id="offerings">
+  <span class="stag reveal">// programs[]</span>
+  <h2 class="stitle reveal">What We Offer</h2>
+  <p class="ssub reveal">Four programs, one mission &mdash; to get real components in your hands and real knowledge in your head.</p>
+  <div class="off-grid">
+
+    <div class="off-card reveal">
+      <div class="off-head off-hd">
+        <span class="off-tag otag-d">
+          <span class="icon"><svg width="13" height="13"><use href="#ic-remote"/></svg></span>IoT Kits
+        </span>
+        <h3>Robotics Kits for Kids</h3>
+        <p>Our curated IoT kits make complex concepts tangible, hands-on, and exciting for young learners of all levels.</p>
+      </div>
+      <div class="off-body">
+        <ul class="off-feats">
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Age-appropriate kit levels from beginner to advanced</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Build real working robots and IoT devices</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Step-by-step illustrated project guides included</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Safe components, no soldering required for starters</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="off-card reveal">
+      <div class="off-head off-hl">
+        <span class="off-tag otag-l">
+          <span class="icon"><svg width="13" height="13"><use href="#ic-video"/></svg></span>Live Classes
+        </span>
+        <h3>Online 1-on-1 PCB &amp; Embedded Classes</h3>
+        <p>Personal weekend sessions with expert instructors. PCB design, embedded programming &mdash; at your pace, on your time.</p>
+      </div>
+      <div class="off-body">
+        <ul class="off-feats">
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Weekend-scheduled live 1-on-1 sessions</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Component package shipped directly to your home</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>PCB design: KiCad, EasyEDA, Altium basics</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Embedded: Arduino, STM32, ESP32 and more</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="off-card reveal">
+      <div class="off-head off-hm">
+        <span class="off-tag otag-m">
+          <span class="icon"><svg width="13" height="13"><use href="#ic-building"/></svg></span>Institution Kits
+        </span>
+        <h3>Kits for Schools, Colleges &amp; Universities</h3>
+        <p>Purpose-built learning kits for educational institutions &mdash; empowering labs, hackathons, and curriculum integration at scale.</p>
+      </div>
+      <div class="off-body">
+        <ul class="off-feats">
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Bulk kit supply for labs and classrooms</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Aligned with STEM and engineering curricula</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Teacher onboarding and ongoing support included</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Custom kits for university research and capstone teams</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="off-card reveal">
+      <div class="off-head off-hw">
+        <span class="off-tag otag-w">
+          <span class="icon"><svg width="13" height="13"><use href="#ic-chat"/></svg></span>Consulting
+        </span>
+        <h3>Project Consulting &amp; Mentorship</h3>
+        <p>From idea to patent. We guide students through the full innovation journey &mdash; brainstorming, prototyping, publishing, and protecting their work.</p>
+      </div>
+      <div class="off-body">
+        <ul class="off-feats">
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>1-on-1 project brainstorming sessions</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Live prototype development guidance</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>Research paper writing and submission support</li>
+          <li><span class="feat-icon icon"><svg width="15" height="15"><use href="#ic-check"/></svg></span>End-to-end patent filing guidance</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EMPOWERMENT STRIP -->
+<div class="emp-strip">
+  <h2>You Are Capable of Building the Future.</h2>
+  <p>Thousands of students thought they were not ready. They were wrong. Every person who built something great started exactly where you are right now &mdash; with just one question and the courage to try.</p>
+  <div class="pills">
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-circuit"/></svg></span>Robotics for Kids</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-cpu"/></svg></span>Embedded Systems</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-wifi"/></svg></span>Internet of Things</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-layers"/></svg></span>PCB Design</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-certificate"/></svg></span>Patents &amp; Publishing</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-bank"/></svg></span>School &amp; College Kits</span>
+    <span class="pill"><span class="icon"><svg width="15" height="15"><use href="#ic-users"/></svg></span>1-on-1 Mentorship</span>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="sec sec-dark" id="mission">
+  <div class="miss-grid">
+    <div>
+      <span class="stag stag-w">// our_mission.cpp</span>
+      <h2 class="stitle stitle-w">Empowering Every Student<br>to Build Tomorrow.</h2>
+      <blockquote class="miss-quote">
+        "We believe the next great invention will come from a 14-year-old in a small town, a college student with no lab access, or a professional whose idea just needs the right mentor. We are here for all of them."
+      </blockquote>
+      <p class="ssub ssub-w">Hope For 0b001 exists to close the gap between classroom theory and real-world engineering. We put tools, kits, mentors, and opportunity directly in every student&apos;s hands &mdash; regardless of age, background, or geography.</p>
+      <a href="#contact" class="btn-p" style="background:var(--acc);color:var(--g900);font-weight:700">Start Your Journey</a>
+    </div>
+    <div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-n">01</div>
+          <div class="step-c"><h4>Discover &amp; Enroll</h4><p>Choose your age group and domain &mdash; IoT, Robotics, PCB, or Embedded Systems.</p></div>
+        </div>
+        <div class="step step-act">
+          <div class="step-n">02</div>
+          <div class="step-c"><h4>Receive Your Kit at Home</h4><p>Components shipped directly to you. No lab required &mdash; just curiosity and drive.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">03</div>
+          <div class="step-c"><h4>Learn 1-on-1 on Weekends</h4><p>Live sessions with an expert who moves at your pace, not a classroom schedule.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">04</div>
+          <div class="step-c"><h4>Build a Real Project</h4><p>From idea to working prototype &mdash; with hands-on mentorship at every step.</p></div>
+        </div>
+        <div class="step">
+          <div class="step-n">05</div>
+          <div class="step-c"><h4>Publish or Patent Your Work</h4><p>Get guided support to file a patent, publish a paper, or compete nationally.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTING -->
+<section class="sec sec-alt" id="consult">
+  <span class="stag reveal">// consult.init()</span>
+  <h2 class="stitle reveal">From First Sketch to Final Patent</h2>
+  <p class="ssub reveal">We are not just a learning platform &mdash; we are your full-stack innovation partner. From the first rough idea to a published journal article or filed patent, we walk with you the entire way.</p>
+  <div class="con-grid">
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-brain"/></svg></div>
+      <h3>Brainstorming Sessions</h3>
+      <p>Stuck on a project idea? Our mentors help you unlock new directions, define scope, and validate your concept with real feasibility checks.</p>
+    </div>
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-tool"/></svg></div>
+      <h3>Live Build Guidance</h3>
+      <p>We work alongside you during the build phase &mdash; debugging circuits, reviewing firmware, and making sure your prototype actually works.</p>
+    </div>
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-file"/></svg></div>
+      <h3>Research &amp; Publishing</h3>
+      <p>Never published before? We guide you from abstract to final paper and help you find the right conferences and journals to submit to.</p>
+    </div>
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-license"/></svg></div>
+      <h3>Patent Filing Support</h3>
+      <p>Turn your innovation into a protected asset. We walk you through prior art searches, claims drafting, and filing step by step.</p>
+    </div>
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-trophy"/></svg></div>
+      <h3>Competition Prep</h3>
+      <p>Preparing for a hackathon or national challenge? We help you polish your pitch, demo, and documentation to compete at the top level.</p>
+    </div>
+    <div class="con-card reveal">
+      <div class="con-icon"><svg width="22" height="22"><use href="#ic-arch"/></svg></div>
+      <h3>Institution Partnerships</h3>
+      <p>Schools, colleges, and universities can partner with us to embed our programs, kits, and consulting directly into their departments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-wrap" id="contact">
+  <span class="stag" style="display:block;text-align:center">// reach_out()</span>
+  <h2 class="stitle" style="text-align:center">Ready to Begin?</h2>
+  <p class="ssub" style="margin:0.75rem auto 0;text-align:center">Whether you are a curious 12-year-old, a college student, a teacher, or an institution &mdash; we would love to hear from you.</p>
+  <div class="cbox">
+    <p>For queries, program enrollment, kit orders, and partnership discussions, reach us at:</p>
+    <a href="mailto:contact@beebotix.com" class="cemail">
+      <svg width="18" height="18"><use href="#ic-mail"/></svg>
+      contact@beebotix.com
+    </a>
+    <p>We typically respond within 24 hours on working days. Mention your subject clearly and we will prioritize accordingly.</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-brand">
+    <div class="ft-top">
+      <span class="ft-chip">0b001</span>
+      <span class="ft-name">Hope For 0b001</span>
+    </div>
+    <div class="ft-sub">// A Beebotix Initiative &mdash; Empowering Future Engineers</div>
+  </div>
+  <div class="ft-right">
+    <div class="ft-pow">Powered by <span>Beebotix</span></div>
+    <div class="ft-copy">contact@beebotix.com &nbsp;|&nbsp; &copy; 2025 Beebotix. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+const els = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('vis'), i * 70);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+els.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
